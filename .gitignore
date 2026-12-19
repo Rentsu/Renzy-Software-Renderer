@@ -1,0 +1,8 @@
+/build/
+/cube.ppm
+*.o
+/web/dist/
+/android/.gradle/
+/android/local.properties
+/android/app/build/
+/android/app/.cxx/

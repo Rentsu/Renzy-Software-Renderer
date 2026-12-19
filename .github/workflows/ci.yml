@@ -1,0 +1,36 @@
+name: Renderer CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Emscripten
+        run: |
+          git clone --depth 1 https://github.com/emscripten-core/emsdk.git
+          ./emsdk/emsdk install 4.0.10
+          ./emsdk/emsdk activate 4.0.10
+      - name: Compile WebAssembly
+        run: |
+          source emsdk/emsdk_env.sh
+          bash web/build.sh
+      - run: node web/smoke.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-web-viewer
+          path: web/dist/

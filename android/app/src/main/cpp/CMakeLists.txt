@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(RenzyAndroid LANGUAGES CXX)
+set(ROOT ${CMAKE_CURRENT_SOURCE_DIR}/../../../../..)
+add_library(renzy_jni SHARED bridge.cpp ${ROOT}/src/math.cpp ${ROOT}/src/framebuffer.cpp ${ROOT}/src/rasterizer.cpp ${ROOT}/src/mesh.cpp ${ROOT}/src/lighting.cpp)
+target_include_directories(renzy_jni PRIVATE ${ROOT}/include)
+target_compile_features(renzy_jni PRIVATE cxx_std_17)
+target_link_libraries(renzy_jni PRIVATE jnigraphics)
